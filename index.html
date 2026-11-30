@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="tracker">
+        <header class="tracker-header">
+            <h1>Job Application Tracker</h1>
+            <button id="open-add-dialog" type="button">
+                Add application
+            </button>
+        </header>
+
+        <section class="application-section" aria-labelledby="applications-heading">
+            <h2 id="applications-heading">Applications</h2>
+
+            <div class="filters">
+                <div class="field">
+                    <label for="company-search">Search by company</label>
+                    <input
+                        id="company-search"
+                        type="search"
+                        placeholder="e.g. Microsoft"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <label class="archive-filter">
+                    <input id="show-archived" type="checkbox">
+                    View archived applications
+                </label>
+            </div>
+
+            <p id="tracker-feedback" role="status"></p>
+
+            <p id="empty-state">
+                No applications yet. Select “Add application” to get started.
+            </p>
+
+            <ul id="application-list" class="application-list"></ul>
+        </section>
+    </main>
+
+    <dialog id="add-dialog" aria-labelledby="add-dialog-heading">
+        <form id="application-form">
+            <h2 id="add-dialog-heading">Add an application</h2>
+            <p>New applications start with the Applied status.</p>
+
+            <div class="field">
+                <label for="company-name">Company</label>
+                <input
+                    id="company-name"
+                    name="company"
+                    type="text"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="field">
+                <label for="job-role">Role</label>
+                <input id="job-role" name="role" type="text" required>
+            </div>
+
+            <div class="field">
+                <label for="applied-date">Date applied</label>
+                <input id="applied-date" name="appliedDate" type="date" required>
+            </div>
+
+            <p id="form-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button id="cancel-add" type="button">Cancel</button>
+                <button type="submit">Save application</button>
+            </div>
+        </form>
+    </dialog>
+
+    <template id="application-template">
+        <li class="application">
+            <div class="company-mark" aria-hidden="true">
+                <img class="company-logo" alt="" width="40" height="40" hidden>
+                <span class="company-initials"></span>
+            </div>
+
+            <div class="application-details">
+                <h3 class="company-name"></h3>
+                <p class="job-role"></p>
+            </div>
+
+            <div class="application-progress">
+                <p class="application-status"></p>
+                <p class="application-age"></p>
+            </div>
+
+            <div class="application-actions">
+                <!-- JavaScript inserts the next valid status actions here. -->
+                <button class="archive-button" type="button">Archive</button>
+            </div>
+        </li>
+    </template>
+</body>
+</html>
